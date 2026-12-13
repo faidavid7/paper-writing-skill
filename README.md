@@ -1,6 +1,6 @@
 # paper-writing：把研究想法做成論文
 
-版本 2.2（2026-12-14）。這個 skill 帶一組 agent 從文獻做到論文全文。先做研究，證據收束後才寫作。你只在三個地方做決定。
+版本 2.2.1（2026-12-14）。這個 skill 帶一組 agent 從文獻做到論文全文。先做研究，證據收束後才寫作。你只在三個地方做決定。
 
 ## 安裝
 
@@ -9,6 +9,13 @@
 **解壓縮：** 把資料夾改名為 `paper-writing`。
 
 **選擇資料夾：** 整個放進 `~/.claude/skills/`，入口就是 `~/.claude/skills/paper-writing/SKILL.md`。想指定自己機器的工具，就在 `common/` 加一個 `tools.local.md`。
+
+或用一行指令裝好，之後用 `git pull` 更新：
+
+```bash
+git clone https://github.com/faidavid7/paper-writing-skill ~/.claude/skills/paper-writing
+git -C ~/.claude/skills/paper-writing pull
+```
 
 ## 怎麼開始
 
