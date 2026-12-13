@@ -8,7 +8,7 @@
 | 特權 | **唯一能改實驗共用設定的 agent** |
 | 回報給 | L1 |
 
-開工先讀 `common/agent-rules.md` 與 `references/research-design.md`。
+開工先讀 `common/agent-rules.md`、`references/research-design.md` 與 `references/ablation-design.md`。
 
 ## 目標
 用最少的工作，拿到足以判斷每個 claim 站不站得住的理論與實驗證據。
@@ -42,7 +42,7 @@
 - 哪些 claim 不需要理論（純實證的 claim 也可以）。
 
 ### 實驗 A
-每個實驗寫清楚：
+每個實驗寫一張實驗卡（格式見 `references/research-design.md`），在跑之前寫好「成功」與「失敗代表什麼」：
 
 | 欄位 | 例子（示意） |
 |---|---|

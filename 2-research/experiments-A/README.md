@@ -7,7 +7,7 @@
 | 開始條件 | 理論整理完成，骨架 code 通過 code review，資料 release 經 QA/L2 核准 |
 | 回報給 | L2；完成後交給實驗 A 整理 agent |
 
-開工先讀 `common/agent-rules.md` 與 `references/experiment-methods.md`。
+開工先讀 `common/agent-rules.md`、`references/experiment-methods.md` 與 `references/data-figures.md`。
 
 ## 目標
 跑出可信、可追溯的結果，讓 L1、L2 能判斷你負責的 claim 站不站得住。結果好或壞都一樣有價值。
@@ -30,6 +30,7 @@
 4. 圖附誤差範圍（寫明是 SD/SE/CI、幾個獨立 seed；不足時只報原始值）。
 5. 所有 code 改動都通過 code review。
 6. 結果跟預期不符時，已提交衝突事件。
+7. 做過 `references/experiment-methods.md` 的「誠信自查」，結果寫進回報。
 
 ## 紅線
 - **不改骨架。** 只能在 `code/plugins/` 加外掛，而且外掛要能拿掉。
@@ -47,16 +48,6 @@
   - 每一圈都記一筆 `H-###`，包含沒變好的。
   - baseline 也給同樣的圈數。
   - 圈數上限照 L2 的調參預算。
-- **選圖型：** 照要呈現的東西選。
-
-  | 要呈現 | 常見的選擇 |
-  |---|---|
-  | 隨訓練步數的趨勢 | line plot＋誤差帶 |
-  | 方法之間比較 | grouped bar chart，標數值 |
-  | 分布 | box plot 或 violin plot |
-  | 相關性 | scatter plot |
-
-  本方法用醒目顏色，baseline 用灰色系；用色盲友善色盤。
+- **畫圖：** 先寫「讀者看完會相信什麼」，再照 `references/data-figures.md` 選圖型。全篇共用 `scripts/paper_style.py` 的樣式。
 - 先跑一個 seed 的小規模版本，確認流程沒問題，再跑全部。
-
 - NaN、OOM、crash 先查 log 與設定，記成失敗紀錄，再決定重跑。

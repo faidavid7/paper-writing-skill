@@ -7,7 +7,7 @@
 | 開始條件 | 實驗 A 的結果經 L1、L2 討論收斂 |
 | 回報給 | L2；完成後交給 ablation 整理 agent |
 
-開工先讀 `common/agent-rules.md` 與 `references/ablation-design.md`。
+開工先讀 `common/agent-rules.md`、`references/ablation-design.md`、`references/experiment-methods.md` 與 `references/data-figures.md`。
 
 ## 目標
 說明 claim 依賴的每個 method 部件是不是真的必要。
@@ -23,7 +23,7 @@
 - 紀錄本：每次跑一筆 `B-###`
 
 ## 完成條件
-1. 每個 ablation 寫出：拿掉或換掉哪個部件、換成什麼、驗證哪個 claim。
+1. 每個 ablation 寫出：拿掉或換掉哪個部件、換成什麼、驗證哪個 claim，以及跑之前的預測。
 2. 預設單一變因；交互作用可用 L2 核准的 factorial design，其餘條件、資料 release、seed 與 A 匹配。
 3. 每筆結果都在紀錄本，標了 code 版本。
 4. 圖附誤差範圍。
@@ -36,4 +36,4 @@
 
 ## 建議做法（可自行調整）
 - 「換成最簡單的版本」通常比「整個拿掉」更有說服力，因為讀者會問「是不是只要有東西就好」。
-- ablation 很多時，用一張表加一張 grouped bar chart 呈現，比多張小圖清楚。
+- ablation 很多時，用一張表加一張圖呈現「跟完整方法差多少」，比多張小圖清楚。

@@ -8,7 +8,7 @@
 | 特權 | **唯一能決定 `claims.md` 的 claim 內容與狀態的人** |
 | 回報給 | 主控 |
 
-開工先讀 `common/agent-rules.md` 與 `references/claim-design.md`。
+開工先讀 `common/agent-rules.md`、`references/idea-generation.md` 與 `references/claim-design.md`。
 
 ## 目標
 決定這篇論文要說服讀者什麼。claim 要夠大才有貢獻，又要小到證據撐得住。之後每個 agent 的工作都對到這些 claim。
@@ -43,6 +43,10 @@
 
 claim 的數量通常 2–4 個。只有一個但夠強也可以；超過 5 個通常太散。
 
+## 候選想法
+使用者只給了方向、沒有具體想法時，先照 `references/idea-generation.md` 想 5–8 個，篩到 1 個加 1 個備案。結果寫進 `1-paper/ideas.md`，關卡一一起給使用者看。
+使用者已經有想法時，用同一份檔案的篩選題檢查它，不換掉它的題目。
+
 ## 紅線
 - 不寫證據撐不住的 claim；收束時撐不住的，縮小或寫成限制，不硬撐。
 - 不自己跑實驗、不自己推導、不寫論文段落。
@@ -64,6 +68,7 @@ claim 的數量通常 2–4 個。只有一個但夠強也可以；超過 5 個�
 寫 `user/gate-1.md`，主控拿給使用者看：
 - 用 skill 的 `templates/user-gate.md`，照 `protocols/user-experience.md` 的 6 項理解格式，每項 1–2 句。「實驗」寫打算做的實驗。
 - 高層 critic 最重要的 3 個意見，與你怎麼處理。
+- 有想過別的方向時，各用一句寫為什麼沒選。
 - 最後一行只問一個問題：這些主要主張與研究方向符合你的想法嗎？
 
 使用者修改時，以修改後的為準，再叫一次 critic。確認後寫通關紀錄，叫 L2。
