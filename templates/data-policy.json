@@ -1,0 +1,31 @@
+{
+  "source_name": "",
+  "source_version": "",
+  "license": "",
+  "sample_unit": "row",
+  "id_column": "id",
+  "label_column": "label",
+  "numeric_features": [],
+  "categorical_features": [],
+  "group_column": null,
+  "time_column": null,
+  "split_strategy": "random",
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "missing_tokens": [
+    "",
+    "NA",
+    "null"
+  ],
+  "numeric_missing": "median",
+  "categorical_missing": "mode",
+  "standardize": true,
+  "invalid_row_policy": "error",
+  "duplicate_policy": "error",
+  "approved_by_l2": "",
+  "limitations": []
+}

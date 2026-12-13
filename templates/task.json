@@ -1,0 +1,17 @@
+{
+  "task_id": "",
+  "attempt_id": "",
+  "agent_id": "",
+  "role": "",
+  "parent_id": "",
+  "project_root": "",
+  "goal": "",
+  "inputs": [],
+  "input_versions": {},
+  "depends_on": [],
+  "write_paths": [],
+  "outputs": [],
+  "acceptance": [],
+  "budget": {},
+  "report_to": ""
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "revision": 0,
+  "paper": "",
+  "venue": "",
+  "language": "en",
+  "deadline": "",
+  "stage": "0-init",
+  "checkpoints": {
+    "1-claims": "pending",
+    "2-convergence": "pending",
+    "3-structure-deck": "pending"
+  },
+  "code_version": {
+    "skeleton": "v0",
+    "plugins": []
+  },
+  "dataset": {
+    "status": "not_started",
+    "release_id": "",
+    "manifest_sha256": ""
+  },
+  "agents": [],
+  "conflicts_open": 0,
+  "processed_events": [],
+  "user_update": {
+    "completed": [],
+    "findings": [],
+    "next": "確認研究材料與工具",
+    "blockers": []
+  }
+}

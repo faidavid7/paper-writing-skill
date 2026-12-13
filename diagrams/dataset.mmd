@@ -1,0 +1,14 @@
+flowchart TD
+ RAW[原始資料：唯讀] --> IN[來源 / 授權 / schema 盤點]
+ IN --> P[資料品質與清洗政策]
+ P --> L2[L2 核准研究相關政策]
+ L2 --> SPLIT[固定 train / validation / test]
+ SPLIT --> FIT[只用 train fit transforms]
+ FIT --> APPLY[套用相同 transforms]
+ APPLY --> EDA[train EDA / 資料卡 / loader]
+ EDA --> QA{獨立 QA / Code Review / L2}
+ QA -->|通過| REL[不可覆寫的資料版本]
+ QA -->|不通過| P
+ REL --> EXP[實驗 A / B 直接讀取]
+ REL --> USER[使用者白話資料說明]
+ EXP -. DATA_ISSUE .-> P

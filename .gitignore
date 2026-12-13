@@ -1,0 +1,8 @@
+common/tools.local.md
+__pycache__/
+.claude/
+.env
+*.bak*
+*.ckpt
+*.pt
+*.safetensors

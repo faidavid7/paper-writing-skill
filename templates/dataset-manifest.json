@@ -1,0 +1,27 @@
+{
+  "release_id": "",
+  "status": "draft",
+  "source": {
+    "name": "",
+    "version": "",
+    "license": "",
+    "sha256": ""
+  },
+  "sample_unit": "",
+  "split_strategy": "",
+  "fit_scope": "train",
+  "counts": {
+    "raw": 0,
+    "excluded": 0,
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "files": {},
+  "approvals": {
+    "qa": null,
+    "l2": null,
+    "code_review": null
+  },
+  "limitations": []
+}

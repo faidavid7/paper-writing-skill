@@ -1,0 +1,15 @@
+{
+  "event_id": "",
+  "type": "ARTIFACT_READY",
+  "task_id": "",
+  "attempt_id": "",
+  "sender": "",
+  "receiver": "",
+  "parent_id": "",
+  "input_versions": {},
+  "artifacts": [],
+  "evidence": [],
+  "status": "done",
+  "summary": "",
+  "limitations": []
+}

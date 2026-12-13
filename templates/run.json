@@ -1,0 +1,17 @@
+{
+  "run_id": "",
+  "claim_versions": [],
+  "dataset_release": "",
+  "dataset_manifest_sha256": "",
+  "split_sha256": "",
+  "code_hash": "",
+  "config_hash": "",
+  "environment_hash": "",
+  "seed": null,
+  "metric": {},
+  "status": "not_started",
+  "artifacts": [],
+  "failure_reason": "",
+  "started_at": "",
+  "ended_at": ""
+}

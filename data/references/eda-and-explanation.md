@@ -1,0 +1,2 @@
+# EDA / Data explanatory analysis
+目標是讓研究團隊理解資料如何產生、代表誰、有哪些缺口，而非生產大量圖。先列樣本單位、來源、特徵/標籤/觀察時間，再報 train 的樣本數、缺失率、類別比例、數值分位數與分布、群組/序列長度、交互關係、偏差與限制。圖依問題選：直方圖看分布，箱圖看群組與極端值，時間圖看 drift，missingness heatmap 看共缺失，類別柱狀圖看不均衡，scatter 看相關而非因果，軌跡小圖看時序與座標。每圖標單位、分母、split、資料版本與說明；樣本不夠則不做過度解讀。清洗前後對帳用瀑布表（raw → quarantine → valid → split），避免同一原因重複計數。train/validation 差異只能用來判斷 protocol，test 只由 QA 核准的必要 aggregate 完整性檢查。輸出資料字典（欄位、語義、dtype、shape、單位、可用時間、缺失/有效域、是否 feature/label/id/group）、資料卡（來源、授權、採樣方式、版本、限制、清洗、split、fit、引用、重現），白話摘要見 protocols/user-experience.md。不得把相關性當因果，不把觀測資料當成母體代表。
