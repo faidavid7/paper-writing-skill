@@ -8,6 +8,7 @@ from init_project import initialize
 from state_update import update
 from gen_status import render
 from finalize_release import seal
+from dispatch import build
 class TestWorkflow(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.r=Path(self.tmp.name);self.src=self.r/'raw.csv';self.pol=self.r/'policy.json'
@@ -80,14 +81,35 @@ class TestWorkflow(unittest.TestCase):
         self.assertRaises(ValueError,update,p,0,{'stage':'5-experiment','checkpoints':c})
         d={'status':'not_applicable','release_id':'','manifest_sha256':''};update(p,0,{'stage':'5-experiment','checkpoints':c,'dataset':d})
         self.assertRaises(ValueError,update,p,1,{'stage':'8-structure'});self.assertRaises(ValueError,update,p,1,{'stage':'10-section'})
+    def test_dispatch_needs_enough_context(self):
+        p=initialize(self.r/'project');t={'task_id':'t1','agent_id':'th-1','role':'theory','goal':'判斷 P1','context':'C1 需要 P1','write_paths':['2-research/theory/P1.md'],'acceptance':['三種結論之一'],'report_to':'l2'}
+        with self.assertRaises(ValueError) as e:build(p,t)
+        for w in ['2-research/plan.md','library.jsonl','brief.md']:self.assertIn(w,str(e.exception))
+        (p/'2-research/plan.md').write_text('計畫',encoding='utf-8');(p/'0-literature/library.jsonl').write_text('{}',encoding='utf-8')
+        b=p/'brief.md';b.write_text(b.read_text(encoding='utf-8').replace('- 主題：','- 主題：測試主題'),encoding='utf-8')
+        s=build(p,t)
+        for w in ['測試主題','C1 需要 P1','theory-methods.md','agent-rules.md','plan.md']:self.assertIn(w,s)
+        self.assertRaises(ValueError,build,p,{**t,'context':''})
+    def test_dispatch_keeps_reviewers_independent(self):
+        p=initialize(self.r/'project');t={'task_id':'t2','agent_id':'lc-1','role':'low-critic','review_role':'theory','goal':'審 P1','inputs':['claims.md'],'write_paths':['critics/low-level/th-1-1.md'],'acceptance':['每條附位置'],'report_to':'th-1'}
+        s=build(p,t);self.assertNotIn('整篇論文的摘要',s);self.assertIn('2-research',s)
+        self.assertRaises(ValueError,build,p,{**t,'context':'作者覺得很好'});self.assertRaises(ValueError,build,p,{**t,'review_role':''})
 class TestDocs(unittest.TestCase):
     """文件之間的一致性：v2 就是在這裡壞掉的。"""
     docs={p:p.read_text(encoding='utf-8') for p in ROOT.rglob('*.md')}
     def test_registry_matches_files_and_readme(self):
         roles=json.loads((ROOT/'common/role-index.json').read_text(encoding='utf-8'));readme=(ROOT/'README.md').read_text(encoding='utf-8')
         for k,v in roles.items():
-            self.assertTrue((ROOT/v['file']).is_file(),k);self.assertIn(f"| {v['name']} |",readme);self.assertIn(f"| {v['calls']} | {v['max_parallel']} | `{v['file']}` |",readme)
+            self.assertTrue((ROOT/v['file']).is_file(),k)
+            for f in v['reads']:self.assertTrue((ROOT/f).is_file(),(k,f))
+            self.assertIn(f"| {v['name']} |",readme);self.assertIn(f"| {v['calls']} | {v['max_parallel']} | `{v['file']}` |",readme)
             for c in v['callers']:self.assertTrue(c in roles or c in ('使用者','任何工作 agent'),(k,c))
+    def test_dispatch_hands_over_what_role_file_asks_for(self):
+        for k,v in json.loads((ROOT/'common/role-index.json').read_text(encoding='utf-8')).items():
+            given={'common/agent-rules.md',v['file'],*v['reads']}
+            for line in (ROOT/v['file']).read_text(encoding='utf-8').splitlines():
+                if line.startswith('開工先讀'):
+                    for f in re.findall(r'`([\w./-]+\.md)`',line.split('。')[0]):self.assertIn(f,given,k)  # 第一句才是必讀，後面是有條件才讀
     def test_stages_match_skill(self):
         from gen_status import STAGES
         self.assertEqual(re.findall(r'^\| `(\d+D?-\w+)` \|',(ROOT/'SKILL.md').read_text(encoding='utf-8'),re.M),list(STAGES))

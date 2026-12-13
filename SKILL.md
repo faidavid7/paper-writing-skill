@@ -23,7 +23,7 @@ description: 把一個 ML 研究想法做成完整論文：文獻 → claim → 
 
 | 只有誰 | 能改什麼 |
 |---|---|
-| 主控 | `state.json`、紀錄本與 `claims.md` 的合併寫入 |
+| 主控 | `state.json`、`brief.md`、紀錄本與 `claims.md` 的合併寫入 |
 | L1 | claim 的內容與狀態 |
 | L2 | 實驗共用設定、資料 release 的核准 |
 | Dataset Lead | 資料產物 |
@@ -42,7 +42,8 @@ description: 把一個 ML 研究想法做成完整論文：文獻 → claim → 
 **新論文**
 1. 確認四件事：研究主題、目標會議與截止日、已有材料（含資料路徑）、論文語言。使用者說過的不再問。只有缺「研究主題」才停；其他用預設值（會議未定、英文），並寫進 `state.json`。
 2. 執行 `python <skill>/scripts/init_project.py <專案資料夾>`。專案放在 skill 外面。既有檔案不會被覆蓋。
-3. 讀 `common/tools.md`，確認這台機器有哪些工具、能不能開子 agent。
+3. 填 `brief.md` 的主題與想法。每個子 agent 都靠它知道整篇論文在做什麼。之後 claim、方法或設定改了就更新。
+4. 讀 `common/tools.md`，確認這台機器有哪些工具、能不能開子 agent。
 
 **接續舊論文**
 1. 讀 `state.json`、`handoff/passports/`、`handoff/events/`、`2-research/lab-notebook.md`。不靠聊天記憶。
@@ -77,7 +78,7 @@ description: 把一個 ML 研究想法做成完整論文：文獻 → claim → 
 
 ## 5. 每一輪主控要確保的事
 
-1. **該派的派了。** 開始條件滿足就派工。派工單格式在 `protocols/orchestration.md` §2；誰能叫誰、叫幾次在 `common/role-index.json`。
+1. **該派的派了。** 開始條件滿足就派工。用 `scripts/dispatch.py` 組出完整的派工單，它會附上必讀檔與 `brief.md`，格式在 `protocols/orchestration.md` §2；誰能叫誰、叫幾次在 `common/role-index.json`。
 2. **產物驗收過。** 打開檔案，逐條對照該角色的「完成條件」。`done` 是 agent 說的，`accepted` 才是驗收過的。
 3. **Critic 看過。** 每次交件先給新開的低層 critic。有改 code 就先給新開的 code reviewer。
 4. **衝突有人處理。** 照 `protocols/orchestration.md` §4 交給對的層。

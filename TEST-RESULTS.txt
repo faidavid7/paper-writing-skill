@@ -1,24 +1,5 @@
-test_referenced_skill_files_exist (test_workflow.TestDocs.test_referenced_skill_files_exist) ... ok
-test_registry_matches_files_and_readme (test_workflow.TestDocs.test_registry_matches_files_and_readme) ... ok
-test_stages_match_skill (test_workflow.TestDocs.test_stages_match_skill) ... ok
-test_tables_have_matching_columns (test_workflow.TestDocs.test_tables_have_matching_columns) ... ok
-test_approval_and_loader (test_workflow.TestWorkflow.test_approval_and_loader) ... ok
-test_bad_split_policy (test_workflow.TestWorkflow.test_bad_split_policy) ... ok
-test_chinese_columns_and_subfolder (test_workflow.TestWorkflow.test_chinese_columns_and_subfolder) ... ok
-test_gates_and_typos_blocked (test_workflow.TestWorkflow.test_gates_and_typos_blocked) ... ok
-test_group_split (test_workflow.TestWorkflow.test_group_split) ... ok
-test_no_overwrite (test_workflow.TestWorkflow.test_no_overwrite) ... ok
-test_policy_required (test_workflow.TestWorkflow.test_policy_required) ... ok
-test_profile_and_train_fit (test_workflow.TestWorkflow.test_profile_and_train_fit) ... ok
-test_quarantine_accounting (test_workflow.TestWorkflow.test_quarantine_accounting) ... ok
-test_random_repeatability (test_workflow.TestWorkflow.test_random_repeatability) ... ok
-test_reviewers_must_differ (test_workflow.TestWorkflow.test_reviewers_must_differ) ... ok
-test_seal_and_stale_review (test_workflow.TestWorkflow.test_seal_and_stale_review) ... ok
-test_state_and_status (test_workflow.TestWorkflow.test_state_and_status) ... ok
-test_stratified (test_workflow.TestWorkflow.test_stratified) ... ok
-test_tamper (test_workflow.TestWorkflow.test_tamper) ... ok
-
+......................
 ----------------------------------------------------------------------
-Ran 19 tests in 0.941s
+Ran 22 tests in 1.363s
 
 OK

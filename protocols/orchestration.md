@@ -11,36 +11,32 @@
 
 ## 2. 派工單
 
-子 agent 只看得到派工單。寫清楚**目標與界線**，不規定每一步怎麼做。
-存成 `handoff/tasks/<task_id>.json`（欄位見 `templates/task.json`），同時把下面這段貼進 prompt：
+子 agent 只看得到派工單。**資料給太少，它就會猜。** 所以派工單由 script 組，不靠記憶手寫：
 
-```text
-你是：<角色>，id <agent id>
-先讀：<skill 絕對路徑>/common/agent-rules.md、<角色檔>、<references 檔>
-專案資料夾：<絕對路徑>
-目標：<一句話：做完後能判斷什麼>
-輸入：<檔名與版本>
-可以寫的路徑：<路徑>
-完成條件：<照角色檔，加這次的條件>
-紅線：<照角色檔，加這次的限制>
-預算：<時間、GPU、次數>
-回報給：<誰>。回報最多 10 行，細節寫進檔案。
-```
+1. 上層複製 `templates/task.json`，填好後存成 `handoff/tasks/<task_id>.json`。
+2. 主控跑 `python scripts/dispatch.py <專案> handoff/tasks/<task_id>.json`。
+3. 把印出來的整段文字當成子 agent 的 prompt，不刪減。
 
-範例（虛構）：
+Script 會自動加上：角色檔與方法檔的完整路徑、這個角色的必讀輸入（`common/role-index.json` 的 `inputs`）、整篇論文的摘要（`brief.md`）。
+必讀檔不存在或是空的、`context` 沒填，它就報錯。這時先補資料，不要繞過它手寫 prompt。
 
-```text
-你是：實驗 A agent，id expA-2
-先讀：C:/skills/paper-writing/common/agent-rules.md、2-research/experiments-A/README.md、references/experiment-methods.md
-專案資料夾：D:/papers/demo
-目標：用 CIFAR-10N 的結果判斷 C1 站不站得住
-輸入：summaries/theory.md、research-matrix.md 的 C1 列、code/skeleton v1、data/releases/cifar10n-v1
-可以寫的路徑：2-research/experiments-A/expA-2/、code/plugins/A2-*
-完成條件：L2 指定的 5 個 seed 都跑完；每次 run 一個 run.json；圖附誤差範圍
-紅線：不改骨架、共用設定與資料；不看 test 調參
-預算：1 張 GPU，12 小時
-回報給：L2
-```
+上層要自己寫好的欄位：
+
+| 欄位 | 寫什麼 | 太少的例子 | 夠的例子（虛構） |
+|---|---|---|---|
+| `goal` | 做完後能判斷什麼 | 跑實驗 | 用 CIFAR-10N 的結果判斷 C1 站不站得住 |
+| `context` | 上游的結論、為什麼現在做、結果會影響誰。3–6 句 | 理論做完了 | P2 已證，但只在錯誤率低於 50% 時成立。所以這次要跑 20%、40%、60% 三種。60% 預期會失敗，這會決定 C1 的範圍 |
+| `tried` | 前面試過、失敗的做法與紀錄編號 | （空白） | H-003 把學習率調到 0.1 會發散 |
+| `inputs` | 角色固定輸入以外，這次要多讀的檔 | （空白） | `2-research/theory/P2.md` |
+| `write_paths` | 可以寫的路徑 | `code/` | `2-research/experiments-A/expA-2/`、`code/plugins/A2-*` |
+| `acceptance` | 這次特有的完成條件，要能檢查 | 做好 | 指定的 5 個 seed 都跑完，每次 run 一個 `run.json` |
+
+只寫目標、背景與界線。不規定每一步怎麼做。
+
+**要獨立判斷的角色**（role-index 裡 `cold: true`：兩種 critic、code review、資料 QA、寫作關卡）相反。`context` 與 `tried` 要留空，script 也不附摘要。只給它們要審的檔案（寫在 `inputs`）與標準。低層 critic 再填 `review_role`，script 會附上被審角色的完成條件。不告訴它們作者的想法、上一輪的分數、或我們希望的結果。
+
+### `brief.md`
+主控維護，一頁以內。它讓每個 agent 知道整篇論文在做什麼、名詞怎麼叫、哪些事已經決定、哪些路走不通。claim、方法或設定改了就更新，再派下一個 agent。
 
 ## 3. 狀態
 

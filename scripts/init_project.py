@@ -10,7 +10,7 @@ def initialize(root):
     for name in ['state.json','claims.md','0-literature/library.jsonl','0-literature/novelty.md','1-paper/problem-claim.md','1-paper/positioning.md','2-research/lab-notebook.md','3-structure/outline.md','4-section/intro.md','4-section/method.md','4-section/experiments.md']:
         dest=root/name; dest.parent.mkdir(parents=True,exist_ok=True)
         if not dest.exists(): shutil.copyfile(SKILL/name,dest)
-    for src,dest in [('research-matrix.md','2-research/research-matrix.md')]:
+    for src,dest in [('research-matrix.md','2-research/research-matrix.md'),('brief.md','brief.md')]:
         if not (root/dest).exists(): shutil.copyfile(SKILL/'templates'/src,root/dest)
     for name,title in [('summary','研究成果摘要'),('dataset','資料說明')]:
         p=root/'user'/f'{name}.md'

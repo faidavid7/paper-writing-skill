@@ -1,6 +1,6 @@
 # paper-writing：把研究想法做成論文
 
-版本 2.1（2026-12-14）。這個 skill 帶一組 agent 從文獻做到論文全文。先做研究，證據收束後才寫作。你只在三個地方做決定。
+版本 2.2（2026-12-14）。這個 skill 帶一組 agent 從文獻做到論文全文。先做研究，證據收束後才寫作。你只在三個地方做決定。
 
 ## 安裝
 
@@ -106,6 +106,17 @@ flowchart TD
 | L5 句子 | L4 章節 | 每節 1 個 | 10 | `5-sentence/README.md` |
 | 寫作品質關卡 | 主控 | 每輪 1 次，最多 2 輪；L3 改後再 1 次 | 1 | `5-sentence/writing-gate.md` |
 
+## 每個 agent 看得到什麼
+
+派工單由 `scripts/dispatch.py` 組，不靠記憶手寫。每個工作 agent 都會拿到：
+
+1. 共同規則、自己的說明檔、自己的方法檔（`references/`）。
+2. 這個角色的必讀輸入。檔案不存在或是空的，就不能派工。
+3. 為什麼現在做這件事、前面試過什麼。
+4. 一頁的論文摘要 `brief.md`：問題、claim、名詞、已決定的事、走不通的路。
+
+Critic、code review、資料 QA、寫作關卡相反。它們只拿到要審的檔案與標準，不知道作者的想法，判斷才獨立。
+
 ## 意見不合時
 
 下層不自己改 claim，只附證據往上送。L2 處理實驗與推導，L1 處理 claim，L3 處理架構。同一件事 3 輪沒有新證據，就交給更上一層裁定，不會停下來等你。完整規則在 `protocols/orchestration.md` §4。
@@ -126,12 +137,14 @@ flowchart TD
 
 ## Scripts
 
-需要 Python 3.10+，只用標準函式庫。
+需要 Python 3.10+，只用標準函式庫。例外是畫圖用的 `paper_style.py`，需要 matplotlib。
 
 ```bash
 python scripts/init_project.py <專案>                    # 建專案，不覆蓋既有檔案
 python scripts/state_update.py <專案> <revision> p.json  # 更新狀態，關卡沒過不能往下
+python scripts/dispatch.py <專案> <派工單.json>          # 組出子 agent 的完整 prompt，缺資料會擋下
 python scripts/gen_status.py <專案>                      # 產生 status.md 與 user/status.md
+# scripts/paper_style.py：論文數據圖的共用樣式，畫圖程式 import 它
 python -m unittest discover -s tests                     # 跑測試
 ```
 
@@ -153,6 +166,20 @@ python scripts/load_tabular.py <專案>/data/releases/ds-v1 --split train
 - Scripts 檢查結構與版本，不判斷科學品質，也不是權限沙箱。
 - 還沒用真實論文從頭跑過一次。測試只用合成資料。
 - 不審查論文。審查用 paper-12-step-review，兩個 skill 分開。
+
+## 借鑑來源
+
+先讀過下面的公開專案，再用自己的流程重寫，沒有複製原文或程式。
+
+| 專案 | 授權 | 借鑑的想法 |
+|---|---|---|
+| [ARIS](https://github.com/lizhi16/ARIS) | MIT | 先定 claim 再排實驗、結果到 claim 的判斷、評估誠信檢查、不帶背景的數字核對、證明挑錯分類 |
+| [AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs) | MIT | 一句話貢獻、摘要與 Introduction 的骨架、從文字抽出圖的元素、claim 類型對證據 |
+| [Paper-WorkFlow](https://github.com/brycewang-stanford/Paper-WorkFlow) | MIT | 派工單附絕對路徑與必讀檔、每個找文獻的 agent 走不同的路 |
+| [claude-scientific-writer](https://github.com/K-Dense-AI/claude-scientific-writer) | MIT | 圖的描述要具體、未發表內容不外送 |
+| [autoresearch](https://github.com/karpathy/autoresearch) | 未標示 | 單一指標、固定預算、留下或退回的調參迴圈，簡單優先 |
+
+句子位置的原則來自 Gopen 與 Swan 的 *The Science of Scientific Writing*。
 
 ## 授權
 
