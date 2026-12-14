@@ -1,6 +1,6 @@
 # paper-writing：把研究想法做成論文
 
-版本 2.2.1（2026-12-14）。這個 skill 帶一組 agent 從文獻做到論文全文。先做研究，證據收束後才寫作。你只在三個地方做決定。
+版本 2.3（2026-12-14）。這個 skill 帶一組 agent 從文獻做到論文全文。先做研究，證據收束後才寫作。你只在三個地方做決定。
 
 ## 安裝
 
@@ -54,8 +54,10 @@ flowchart TD
     O --> FIG["概念圖<br/>1 個，與 L3 同時"]
     L3 --> DECK["架構簡報<br/>1 次，等概念圖畫完"]
     L3 --> L4["L4 章節<br/>每節 1 個"] --> L5["L5 句子<br/>每節 1 個"]
+    O --> PO["潤稿<br/>全文 1 次，退回再 1 次"]
     O --> WG["寫作品質關卡<br/>最多 2 輪"]
     FIG -.->|圖| DECK
+    L5 -.->|全文| PO -.->|潤稿後| WG
 ```
 
 **研究層（L2 底下）。** 編號是順序。理論、實驗 A、實驗 B 不同時做。
@@ -111,6 +113,7 @@ flowchart TD
 | 架構簡報 | L3 架構 | 1 次；架構改了再 1 次 | 1 | `3-structure/structure-deck.md` |
 | L4 章節 | L3 架構 | 每節 1 個 | 10 | `4-section/README.md` |
 | L5 句子 | L4 章節 | 每節 1 個 | 10 | `5-sentence/README.md` |
+| 潤稿 | 主控 | 全文 1 次；品質關卡退回、改過文字後再 1 次 | 1 | `5-sentence/polish.md` |
 | 寫作品質關卡 | 主控 | 每輪 1 次，最多 2 輪；L3 改後再 1 次 | 1 | `5-sentence/writing-gate.md` |
 
 ## 每個 agent 看得到什麼
@@ -151,6 +154,7 @@ python scripts/init_project.py <專案>                    # 建專案，不覆�
 python scripts/state_update.py <專案> <revision> p.json  # 更新狀態，關卡沒過不能往下
 python scripts/dispatch.py <專案> <派工單.json>          # 組出子 agent 的完整 prompt，缺資料會擋下
 python scripts/gen_status.py <專案>                      # 產生 status.md 與 user/status.md
+python scripts/check_polish.py <潤稿前> <潤稿後>           # 確認潤稿沒動到數字、公式、表格、引用
 # scripts/paper_style.py：論文數據圖的共用樣式，畫圖程式 import 它
 python -m unittest discover -s tests                     # 跑測試
 ```
@@ -171,7 +175,8 @@ python scripts/load_tabular.py <專案>/data/releases/ds-v1 --split train
 
 - CSV 工具只支援隨機、分層、群組、時間切分，而且整份讀進記憶體。影像、軌跡、文字、官方切分要另外寫 adapter。
 - Scripts 檢查結構與版本，不判斷科學品質，也不是權限沙箱。
-- 還沒用真實論文從頭跑過一次。測試只用合成資料。
+- 還沒用真實論文從頭跑過一次。測試只用合成資料；agent 只有潤稿用虛構短文試跑過。
+- `check_polish.py` 只比對文字。意思有沒有變，由低層 critic 比對。
 - 不審查論文。審查用 paper-12-step-review，兩個 skill 分開。
 
 ## 借鑑來源

@@ -38,10 +38,11 @@ def build(project, task):
     brief = project / 'brief.md'
     text = brief.read_text(encoding='utf-8') if brief.is_file() else ''
     if not cold and not re.search(r'^- 主題：[ \t]*\S', text, re.M): problems.append('brief.md 還沒填主題')
+    if not cold and not re.search(r'^- 目標會議與語言：[ \t]*\S', text, re.M): problems.append('brief.md 還沒填目標會議與語言（未定就寫「未定、英文」）')
     if problems: raise ValueError('不能派工：\n- ' + '\n- '.join(problems))
     lines = lambda xs: '\n'.join(f'- {x}' for x in (xs if isinstance(xs, list) else [xs]))
     guide = ['common/agent-rules.md', role['file'], *role['reads']] + ([reviewed['file']] if reviewed else [])
-    part = [f"你是：{role['name']}，id {task['agent_id']}", f'專案資料夾：{project}',
+    part = [f"你是：{role['name']}，id {task['agent_id']}", f'專案資料夾：{project}\nSkill 資料夾：{SKILL}（說明檔提到的 `references/`、`scripts/`、`templates/`、`common/` 都在這裡；不要改這個資料夾）',
             '# 開工先讀（方法與規則）\n' + lines([str(SKILL / g) for g in dict.fromkeys(guide)]),
             f"# 目標\n{task['goal']}"]
     if not cold:

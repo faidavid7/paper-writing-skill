@@ -5,7 +5,7 @@ SKILL = Path(__file__).resolve().parents[1]
 def initialize(root):
     root=Path(root).resolve()
     if root==SKILL or SKILL in root.parents: raise ValueError('Project must be outside installed skill')
-    for d in ['handoff/tasks','handoff/events','handoff/passports','critics/high-level','critics/low-level','paper','code/skeleton','code/plugins','data/raw','data/releases','data/work','user','2-research/summaries','2-research/theory','2-research/experiments-A','2-research/ablation-B','3-structure/figures','0-literature/readers']:
+    for d in ['handoff/tasks','handoff/events','handoff/passports','critics/high-level','critics/low-level','paper','code/skeleton','code/plugins','data/raw','data/releases','data/work','user','2-research/summaries','2-research/theory','2-research/experiments-A','2-research/ablation-B','3-structure/figures','0-literature/readers','5-sentence/polish']:
         (root/d).mkdir(parents=True,exist_ok=True)
     for name in ['state.json','claims.md','0-literature/library.jsonl','0-literature/novelty.md','1-paper/problem-claim.md','1-paper/positioning.md','2-research/lab-notebook.md','3-structure/outline.md','4-section/intro.md','4-section/method.md','4-section/experiments.md']:
         dest=root/name; dest.parent.mkdir(parents=True,exist_ok=True)

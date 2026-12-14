@@ -7,7 +7,7 @@ STAGES = {'0-init': '準備研究', '1-literature': '整理文獻', '2-claim': '
           '3D-data': '準備實驗資料', '4-code': '搭程式骨架', '5-experiment': '執行主要實驗',
           '6-ablation': '檢查每個設計有沒有用', '7-convergence': '確認研究證據', '8-structure': '規劃論文架構',
           '9-deck': '整理架構簡報', '10-section': '規劃各章節', '11-writing': '撰寫論文',
-          '12-quality': '檢查論文品質', '13-delivery': '整理成果'}
+          '12-polish': '修順全文', '13-quality': '檢查論文品質', '14-delivery': '整理成果'}
 GATES = {'1-claims': '研究方向與主要主張', '2-convergence': '研究證據與結論範圍', '3-structure-deck': '論文架構'}
 # 進入左邊的階段前，右邊的關卡要先通過
 GATE_BEFORE = [('3-theory', '1-claims'), ('8-structure', '2-convergence'), ('10-section', '3-structure-deck')]

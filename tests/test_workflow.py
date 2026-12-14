@@ -9,6 +9,7 @@ from state_update import update
 from gen_status import render
 from finalize_release import seal
 from dispatch import build
+from check_polish import compare
 class TestWorkflow(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.r=Path(self.tmp.name);self.src=self.r/'raw.csv';self.pol=self.r/'policy.json'
@@ -86,7 +87,7 @@ class TestWorkflow(unittest.TestCase):
         with self.assertRaises(ValueError) as e:build(p,t)
         for w in ['2-research/plan.md','library.jsonl','brief.md']:self.assertIn(w,str(e.exception))
         (p/'2-research/plan.md').write_text('計畫',encoding='utf-8');(p/'0-literature/library.jsonl').write_text('{}',encoding='utf-8')
-        b=p/'brief.md';b.write_text(b.read_text(encoding='utf-8').replace('- 主題：','- 主題：測試主題'),encoding='utf-8')
+        b=p/'brief.md';b.write_text(b.read_text(encoding='utf-8').replace('- 主題：','- 主題：測試主題').replace('目標會議與語言：','目標會議與語言：未定、英文'),encoding='utf-8')
         s=build(p,t)
         for w in ['測試主題','C1 需要 P1','theory-methods.md','agent-rules.md','plan.md']:self.assertIn(w,s)
         self.assertRaises(ValueError,build,p,{**t,'context':''})
@@ -94,6 +95,18 @@ class TestWorkflow(unittest.TestCase):
         p=initialize(self.r/'project');t={'task_id':'t2','agent_id':'lc-1','role':'low-critic','review_role':'theory','goal':'審 P1','inputs':['claims.md'],'write_paths':['critics/low-level/th-1-1.md'],'acceptance':['每條附位置'],'report_to':'th-1'}
         s=build(p,t);self.assertNotIn('整篇論文的摘要',s);self.assertIn('2-research',s)
         self.assertRaises(ValueError,build,p,{**t,'context':'作者覺得很好'});self.assertRaises(ValueError,build,p,{**t,'review_role':''})
+    def test_polish_check(self):
+        base=r"""We evaluate on 2 datasets \cite{lee2024,wu2023}. Accuracy is 82.1\% over 1,000 images, not 90\%. % note 77
+\includegraphics[width=0.48\linewidth]{a.pdf} \begin{equation}\label{eq:l} L = a + b \end{equation} with $\lambda>0$.
+\begin{tabular}{lc} Ours & 82.1 \\ Base & 74.2 \\ \end{tabular}"""
+        def run(new):
+            for n,t in (('b',base),('a',new)):(self.r/n).mkdir(exist_ok=True);(self.r/n/'m.tex').write_text(t,encoding='utf-8')
+            return compare(self.r/'b',self.r/'a')
+        self.assertEqual(run(base),([],[]))
+        ok=base.replace('We evaluate on 2 datasets','On 2 datasets, we evaluate the method').replace('0.48','0.9').replace('L = a + b','L &= a \\\\ &+ b').replace('1,000','1000')
+        self.assertEqual(run(ok),([],[]))
+        for old,new in [('82.1\\%','83.1\\%'),('a + b','a - b'),(',wu2023',''),('Ours & 82.1 \\\\ Base & 74.2','Ours & 74.2 \\\\ Base & 82.1'),('eq:l','eq:m')]:self.assertTrue(run(base.replace(old,new))[0],old)
+        for old,new in [('>0','<0'),('Accuracy is','Accuracy is always'),(', not 90\\%',', below 90\\%')]:self.assertTrue(run(base.replace(old,new))[1],old)
 class TestDocs(unittest.TestCase):
     """文件之間的一致性：v2 就是在這裡壞掉的。"""
     docs={p:p.read_text(encoding='utf-8') for p in ROOT.rglob('*.md')}

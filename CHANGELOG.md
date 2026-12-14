@@ -1,5 +1,12 @@
 # 變更紀錄
 
+## 2.3（2026-12-14）
+- 新增潤稿 agent（`5-sentence/polish.md`）與方法檔 `references/polish-methods.md`。它在全文寫完後、品質關卡前，把各節修成一致的一篇。
+- 新增 `scripts/check_polish.py`。比對潤稿前後的數字、公式、表格、引用；也列出變強的用詞與變少的限制。
+- 階段多一個 `12-polish`。原本的 `12-quality`、`13-delivery` 改成 `13-quality`、`14-delivery`。進行中的專案要改 `state.json` 的 `stage`。
+- 派工單附上 skill 資料夾的路徑。`brief.md` 沒填目標會議與語言時不能派工。
+- 用一篇虛構短文試跑過潤稿 agent，照它回報的不清楚處補了說明。
+
 ## 2.2.1（2026-12-14）
 - 寫作品質關卡的 7 項標準與門檻（每項 ≥7、總分 ≥56）由使用者確認。
 - README 補上用 `git clone` 安裝與更新的指令。
