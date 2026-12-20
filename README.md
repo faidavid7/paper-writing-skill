@@ -195,4 +195,4 @@ python scripts/load_tabular.py <專案>/data/releases/ds-v1 --split train
 
 ## 授權
 
-Licensed under the Apache License 2.0，見 [LICENSE](LICENSE)。
+Licensed under the MIT + NO CLAUDE License (MITNC-1.0)，見 [LICENSE](LICENSE)。
